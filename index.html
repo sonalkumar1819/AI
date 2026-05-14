@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Agents & Generative AI – Complete Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+ :root {
+ --bg: #0b0f1a;
+ --surface: #131929;
+ --card: #1a2236;
+ --border: #243050;
+ --accent: #4f8ef7;
+ --accent2: #7c5cfc;
+ --accent3: #00d4a1;
+ --accent4: #f97316;
+ --text: #e8edf7;
+ --muted: #8899bb;
+ --correct: #00d4a1;
+ --wrong: #f43f5e;
+ --unit-colors: #4f8ef7,#7c5cfc,#00d4a1,#f97316,#f43f5e,#fbbf24;
+ }
+ * { box-sizing: border-box; margin: 0; padding: 0; }
+ body { background: var(--bg); color: var(--text); font-family: 'Sora', sans-serif; min-height: 100vh; }
+ 
+ /* HEADER */
+ .header {
+ background: linear-gradient(135deg, #0d1b3e 0%, #12264f 50%, #0d1b3e 100%);
+ border-bottom: 1px solid var(--border);
+ padding: 28px 40px 20px;
+ position: sticky; top: 0; z-index: 100;
+ backdrop-filter: blur(10px);
+ }
+ .header h1 { font-size: 1.4rem; font-weight: 800; background: linear-gradient(90deg,#4f8ef7,#7c5cfc,#00d4a1); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+ .header p { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
+ .nav { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+ .nav-btn {
+ padding: 6px 16px; border-radius: 20px; border: 1px solid var(--border);
+ background: var(--surface); color: var(--muted); cursor: pointer;
+ font-family: 'Sora', sans-serif; font-size: 0.75rem; font-weight: 600;
+ transition: all 0.2s; white-space: nowrap;
+ }
+ .nav-btn:hover { color: var(--text); border-color: var(--accent); }
+ .nav-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+ 
+ /* MAIN */
+ .main { max-width: 1100px; margin: 0 auto; padding: 30px 24px 60px; }
+ 
+ /* UNIT OVERVIEW */
+ .unit-card {
+ background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+ padding: 24px 28px; margin-bottom: 20px; transition: all 0.3s;
+ border-left: 4px solid;
+ }
+ .unit-card h2 { font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; }
+ .unit-card .unit-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; margin-bottom: 12px; }
+ .unit-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+ .topic-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+ .chip { padding: 3px 12px; border-radius: 12px; font-size: 0.72rem; font-weight: 600; background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: var(--muted); }
+ .expand-btn { margin-top: 14px; padding: 7px 18px; border-radius: 8px; border: 1px solid var(--border); background: rgba(255,255,255,0.04); color: var(--accent); cursor: pointer; font-family: 'Sora', sans-serif; font-size: 0.78rem; font-weight: 600; transition: all 0.2s; }
+ .expand-btn:hover { background: rgba(79,142,247,0.1); }
+ .unit-detail { display: none; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--border); }
+ .unit-detail.open { display: block; }
+ .unit-detail h3 { font-size: 0.88rem; font-weight: 700; color: var(--text); margin: 16px 0 8px; }
+ .unit-detail p, .unit-detail li { font-size: 0.82rem; color: var(--muted); line-height: 1.75; }
+ .unit-detail ul { padding-left: 18px; }
+ .unit-detail li { margin-bottom: 4px; }
+ .highlight { background: rgba(79,142,247,0.12); border: 1px solid rgba(79,142,247,0.3); border-radius: 8px; padding: 12px 16px; margin: 12px 0; }
+ .highlight code { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--accent3); }
+ 
+ /* MCQ SECTION */
+ .section-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 6px; }
+ .section-sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 24px; }
+ .unit-group { margin-bottom: 36px; }
+ .unit-group-title {
+ font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+ padding: 8px 16px; border-radius: 8px; margin-bottom: 16px; display: inline-block;
+ }
+ .mcq { background: var(--card); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px; overflow: hidden; }
+ .mcq-q { padding: 16px 18px; cursor: pointer; display: flex; align-items: flex-start; gap: 12px; }
+ .mcq-num { background: rgba(255,255,255,0.07); border-radius: 6px; padding: 2px 8px; font-size: 0.72rem; font-weight: 700; font-family: 'JetBrains Mono', monospace; color: var(--muted); min-width: 36px; text-align: center; flex-shrink: 0; margin-top: 2px; }
+ .mcq-text { font-size: 0.85rem; font-weight: 600; line-height: 1.5; flex: 1; }
+ .mcq-toggle { font-size: 0.72rem; color: var(--accent); font-weight: 600; flex-shrink: 0; margin-top: 4px; transition: transform 0.2s; }
+ .mcq-options { padding: 0 18px 0 66px; display: none; }
+ .mcq-options.open { display: block; }
+ .mcq-option { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; font-size: 0.82rem; color: var(--muted); border-top: 1px solid rgba(255,255,255,0.04); }
+ .mcq-option:first-child { border-top: none; }
+ .opt-letter { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 700; width: 20px; flex-shrink: 0; margin-top: 1px; }
+ .mcq-option.correct { color: var(--correct); }
+ .mcq-option.correct .opt-letter { color: var(--correct); }
+ .correct-badge { font-size: 0.65rem; font-weight: 700; background: rgba(0,212,161,0.15); color: var(--correct); border: 1px solid rgba(0,212,161,0.3); padding: 1px 7px; border-radius: 10px; margin-left: auto; flex-shrink: 0; }
+ .mcq-answer-bar { padding: 10px 18px 14px 66px; display: none; }
+ .mcq-answer-bar.open { display: block; }
+ .answer-reveal { background: rgba(0,212,161,0.08); border: 1px solid rgba(0,212,161,0.25); border-radius: 8px; padding: 10px 14px; font-size: 0.8rem; color: var(--correct); font-weight: 600; }
+ 
+ /* SCORE BAR */
+ .score-bar { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; margin-bottom: 24px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+ .score-stat { text-align: center; }
+ .score-stat .val { font-size: 1.4rem; font-weight: 800; color: var(--accent); }
+ .score-stat .lbl { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+ .show-all-btn { margin-left: auto; padding: 8px 20px; border-radius: 8px; background: rgba(79,142,247,0.1); border: 1px solid var(--accent); color: var(--accent); cursor: pointer; font-family: 'Sora', sans-serif; font-size: 0.78rem; font-weight: 600; transition: all 0.2s; }
+ .show-all-btn:hover { background: rgba(79,142,247,0.2); }
+ .hide { display: none; }
+</style>
+</head>
+<body>
+<div class="header">
+ <h1>AI Agents & Generative AI — Complete Study Guide</h1>
+ <p>6 Units · All Key Concepts · 150 MCQs with Answers · End-Term Exam Prep</p>
+ <div class="nav">
+ <button class="nav-btn active" onclick="showSection('overview')">📚 Unit Concepts</button>
+ <button class="nav-btn" onclick="showSection('mcq')">❓ 150 MCQs</button>
+ </div>
+</div>
+ 
+<div class="main">
+<!-- ============ OVERVIEW SECTION ============ -->
+<div id="section-overview">
+ 
+<!-- UNIT 1 -->
+<div class="unit-card" style="border-left-color:#4f8ef7">
+ <div class="unit-label" style="color:#4f8ef7">Unit 1</div>
+ <h2>AI Agents and Agentic AI with Python & Generative AI</h2>
+ <p>Covers the foundational architecture of autonomous AI agents, the GAME framework, Python's strengths for agentic development, and OpenAI API integration.</p>
+ <div class="topic-chips">
+ <span class="chip">GAME Framework</span><span class="chip">Python Metaprogramming</span>
+ <span class="chip">OpenAI API</span><span class="chip">Tool-Using Agents</span>
+ <span class="chip">Agent Design</span><span class="chip">Rapid Prototyping</span>
+ </div>
+ <button class="expand-btn" onclick="toggle(this)">▼ Expand Full Notes</button>
+ <div class="unit-detail">
+ <h3>🎯 What is an AI Agent?</h3>
+ <p>An AI agent is an autonomous system that perceives its environment, reasons about goals, and executes actions to achieve outcomes — often using LLMs as its reasoning core. Unlike traditional chatbots that only respond, agents can plan, use tools, and loop until tasks are done.</p>
+ <h3>🎮 GAME Framework</h3>
+ <ul>
+ <li><strong>Goals</strong> – The desired outcome or objective the agent is trying to achieve (e.g., "book the cheapest flight").</li>
+ <li><strong>Actions</strong> – Operations the agent can perform: calling APIs, writing files, browsing the web, running code.</li>
+ <li><strong>Memory</strong> – Short-term (conversation history) and long-term (vector DB, files) knowledge the agent retains.</li>
+ <li><strong>Environment</strong> – Everything the agent can perceive and interact with: APIs, databases, the web, user input.</li>
+ </ul>
+ <div class="highlight">
+ <code>agent.set_goal("Summarize all emails from last week")<br>agent.add_action(search_email_tool)<br>agent.run()</code>
+ </div>
+ <h3>🐍 Python for Agentic AI</h3>
+ <ul>
+ <li><strong>Dynamic typing</strong> – Variables hold any type at runtime; ideal for flexible data from LLMs.</li>
+ <li><strong>Metaprogramming</strong> – Decorators, __call__, metaclasses allow building flexible agent frameworks at runtime.</li>
+ <li><strong>Rich ecosystem</strong> – LangChain, OpenAI SDK, HuggingFace, FastAPI all accelerate development.</li>
+ <li><strong>Rapid prototyping</strong> – Python's readability lets teams iterate on agent designs quickly.</li>
+ </ul>
+ <h3>🔌 OpenAI API Essentials</h3>
+ <ul>
+ <li><strong>Endpoint:</strong> <code>/v1/chat/completions</code> – sends messages array, returns model response.</li>
+ <li><strong>model</strong> – e.g., gpt-4o; <strong>temperature</strong> – randomness (0=deterministic); <strong>max_tokens</strong> – response length cap.</li>
+ <li><strong>system prompt</strong> – Instructions defining agent persona and behavior.</li>
+ <li><strong>function calling / tools</strong> – Structured JSON schema allows model to call external functions.</li>
+ </ul>
+ <h3>🛠️ Tool-Using Agents</h3>
+ <p>Agents with tools can perform real-world actions: search the web, execute code, query databases, send emails. The agent decides <em>when</em> and <em>which</em> tool to call based on the goal and current context.</p>
+ <h3>🏗️ Core Agent Design Principles</h3>
+ <ul>
+ <li><strong>Autonomy</strong> – Operates without constant human direction.</li>
+ <li><strong>Reactivity</strong> – Responds to environment changes.</li>
+ <li><strong>Proactivity</strong> – Initiates actions to achieve goals.</li>
+ <li><strong>Social ability</strong> – Interacts with other agents or humans.</li>
+ </ul>
+ </div>
+</div>
+ 
+<!-- UNIT 2 -->
+<div class="unit-card" style="border-left-color:#7c5cfc">
+ <div class="unit-label" style="color:#7c5cfc">Unit 2</div>
+ <h2>AI Agents and Agentic AI Architecture in Python</h2>
+ <p>Advanced patterns: self-prompting, expert personas, multi-agent orchestration, memory systems, safety, and reasoning modes.</p>
+ <div class="topic-chips">
+ <span class="chip">Self-Prompting</span><span class="chip">Multi-Agent</span>
+ <span class="chip">Orchestration</span><span class="chip">Memory Types</span>
+ <span class="chip">Safety & Trust</span><span class="chip">Chain-of-Thought</span>
+ </div>
+ <button class="expand-btn" onclick="toggle(this)">▼ Expand Full Notes</button>
+ <div class="unit-detail">
+ <h3>🔄 Self-Prompting Patterns</h3>
+ <p>A self-prompting agent generates its own follow-up prompts to continue reasoning or task execution without human intervention. Common patterns: <strong>ReAct</strong> (Reasoning + Acting), <strong>Plan-and-Execute</strong>, and <strong>Reflexion</strong> (agent critiques its own outputs).</p>
+ <h3>🎭 Expert Persona Systems</h3>
+ <p>Agents adopt specialized domain identities (e.g., "You are a senior cardiologist") to provide contextually appropriate knowledge and communication style. Combined with domain-specific knowledge bases, these create powerful domain experts.</p>
+ <h3>📄 Document-as-Implementation</h3>
+ <p>Structured documents (e.g., YAML specifications, markdown blueprints) serve as executable agent specifications. The agent reads the document and implements the workflow described within it — bridging documentation and code.</p>
+ <h3>🤝 Multi-Agent Collaboration</h3>
+ <ul>
+ <li><strong>Orchestrator</strong> – The "manager" agent that decomposes tasks and assigns to workers.</li>
+ <li><strong>Worker agents</strong> – Specialized agents executing specific subtasks.</li>
+ <li><strong>Coordination protocols</strong> – Message passing, shared state, or blackboard systems.</li>
+ </ul>
+ <div class="highlight"><code>orchestrator → [researcher_agent, writer_agent, editor_agent] → final_report</code></div>
+ <h3>🧠 Memory Architecture</h3>
+ <ul>
+ <li><strong>Working/Short-term memory</strong> – Current conversation context (limited by context window).</li>
+ <li><strong>Episodic memory</strong> – Records of specific past interactions and experiences.</li>
+ <li><strong>Semantic memory</strong> – Factual knowledge (vector databases, embeddings).</li>
+ <li><strong>Procedural memory</strong> – Learned skills and workflows.</li>
+ </ul>
+ <h3>🛡️ Agent Safety & Trust Systems</h3>
+ <ul>
+ <li><strong>Trust levels</strong> – Permission scopes defining what each agent is allowed to do.</li>
+ <li><strong>Sandboxing</strong> – Isolated execution environments to prevent unsafe side effects.</li>
+ <li><strong>Capability restriction</strong> – Limiting the set of tools available to an agent.</li>
+ <li><strong>Human-in-the-loop</strong> – Requiring human approval before irreversible actions.</li>
+ <li><strong>Rollback</strong> – Undo mechanisms for agent actions that cause errors.</li>
+ </ul>
+ <h3>🔐 Transaction Management</h3>
+ <p>Ensuring agent operations follow ACID-like properties: actions either complete fully or are rolled back. Critical for agents modifying databases, sending emails, or managing finances.</p>
+ <h3>💭 Advanced Reasoning Modes</h3>
+ <ul>
+ <li><strong>Chain-of-Thought (CoT)</strong> – Step-by-step reasoning before answering.</li>
+ <li><strong>Tree of Thought (ToT)</strong> – Exploring multiple reasoning branches in parallel.</li>
+ <li><strong>Reflexion</strong> – Agent evaluates and improves its own output iteratively.</li>
+ </ul>
+ </div>
+</div>
+ 
+<!-- UNIT 3 -->
+<div class="unit-card" style="border-left-color:#00d4a1">
+ <div class="unit-label" style="color:#00d4a1">Unit 3</div>
+ <h2>OpenAI GPTs</h2>
+ <p>Custom GPT creation, domain-specific deployment, document-based Q&A, testing, and real-world industry applications.</p>
+ <div class="topic-chips">
+ <span class="chip">Custom GPTs</span><span class="chip">GPT Builder</span>
+ <span class="chip">RAG</span><span class="chip">GPT Actions</span>
+ <span class="chip">Testing</span><span class="chip">Industry Use Cases</span>
+ </div>
+ <button class="expand-btn" onclick="toggle(this)">▼ Expand Full Notes</button>
+ <div class="unit-detail">
+ <h3>🔧 What is a Custom GPT?</h3>
+ <p>A Custom GPT is a version of ChatGPT configured via OpenAI's GPT Builder with specific instructions, uploaded knowledge, enabled capabilities, and connected actions — without requiring code. It's a no-code way to create specialized AI assistants.</p>
+ <h3>⚙️ GPT Configuration Components</h3>
+ <ul>
+ <li><strong>Instructions</strong> – System-level directives defining persona, behavior, tone, and limitations.</li>
+ <li><strong>Knowledge files</strong> – Uploaded PDFs, docs, or data that the GPT references (RAG-based retrieval).</li>
+ <li><strong>Capabilities</strong> – Toggle: Web Browsing, DALL·E image generation, Code Interpreter.</li>
+ <li><strong>Actions</strong> – External API integrations defined via OpenAPI/Swagger schema.</li>
+ <li><strong>Conversation starters</strong> – Pre-built example prompts shown to new users.</li>
+ </ul>
+ <h3>📚 RAG (Retrieval-Augmented Generation)</h3>
+ <p>When a Custom GPT has knowledge files, it uses RAG: user questions trigger semantic search over uploaded documents, and the retrieved chunks are injected into the context for grounded, accurate answers.</p>
+ <h3>🎯 Domain-Specific Applications</h3>
+ <ul>
+ <li><strong>Legal GPT</strong> – Analyzes contracts, cites clauses, includes disclaimers; emphasizes accuracy.</li>
+ <li><strong>Travel GPT</strong> – Integrates booking APIs, manages itineraries, tracks expenses, applies travel policies.</li>
+ <li><strong>Supply Chain GPT</strong> – Forecasts demand, optimizes routes, drafts supplier communications.</li>
+ <li><strong>Finance GPT</strong> – Expense categorization, policy compliance, report generation.</li>
+ </ul>
+ <h3>🧪 Rigorous GPT Testing</h3>
+ <ul>
+ <li><strong>Happy path testing</strong> – Normal, expected use cases.</li>
+ <li><strong>Edge cases</strong> – Unusual or boundary inputs.</li>
+ <li><strong>Adversarial / Red-team testing</strong> – Attempts to bypass instructions or extract unwanted info.</li>
+ <li><strong>Domain knowledge tests</strong> – Verifying factual accuracy within the GPT's specialty.</li>
+ </ul>
+ <h3>⚠️ Key Risks in Custom GPTs</h3>
+ <ul>
+ <li><strong>Hallucination</strong> – Confident but wrong domain-specific answers.</li>
+ <li><strong>Prompt injection</strong> – Users crafting inputs that override system instructions.</li>
+ <li><strong>Privacy leakage</strong> – Unintentionally revealing system prompt or knowledge file contents.</li>
+ </ul>
+ <h3>🌐 Human-AI Interaction Patterns</h3>
+ <p>Clarification dialogues, progressive disclosure (revealing info step by step), and follow-up prompting all create more natural and effective AI interactions.</p>
+ </div>
+</div>
+ 
+<!-- UNIT 4 -->
+<div class="unit-card" style="border-left-color:#f97316">
+ <div class="unit-label" style="color:#f97316">Unit 4</div>
+ <h2>Prompt Engineering for ChatGPT</h2>
+ <p>Advanced prompting strategies, context management, multi-turn design, templates, and error handling for LLMs.</p>
+ <div class="topic-chips">
+ <span class="chip">Zero-Shot</span><span class="chip">Few-Shot</span>
+ <span class="chip">Chain-of-Thought</span><span class="chip">Tree of Thought</span>
+ <span class="chip">Prompt Templates</span><span class="chip">Context Window</span>
+ </div>
+ <button class="expand-btn" onclick="toggle(this)">▼ Expand Full Notes</button>
+ <div class="unit-detail">
+ <h3>📐 Core Prompting Techniques</h3>
+ <ul>
+ <li><strong>Zero-shot</strong> – Ask the task directly, no examples. Best for simple, well-defined tasks.</li>
+ <li><strong>Few-shot</strong> – Provide 2-5 input/output examples to guide the model's format and behavior.</li>
+ <li><strong>Chain-of-Thought (CoT)</strong> – "Think step by step" — forces explicit reasoning before answering.</li>
+ <li><strong>Tree of Thought (ToT)</strong> – Model explores multiple reasoning paths, evaluates each, picks best.</li>
+ <li><strong>Self-consistency</strong> – Sample multiple CoT paths, take majority vote answer.</li>
+ <li><strong>ReAct</strong> – Alternate Reasoning and Action steps (for tool-using agents).</li>
+ </ul>
+ <h3>🎭 Role & Persona Prompting</h3>
+ <p>"You are an expert Python developer with 15 years of experience..." — role prompting activates domain-relevant patterns in the model and sets appropriate response style.</p>
+ <h3>🪟 Context Window Management</h3>
+ <ul>
+ <li><strong>Context window</strong> – Maximum tokens the model processes at once (e.g., 128K for GPT-4o).</li>
+ <li><strong>Context stuffing</strong> – Including maximum relevant information in the context.</li>
+ <li><strong>Summarization</strong> – Compressing old conversation turns to save space.</li>
+ <li><strong>RAG</strong> – Retrieving only relevant chunks instead of loading entire documents.</li>
+ </ul>
+ <h3>🏗️ Prompt Structure Best Practices</h3>
+ <ul>
+ <li><strong>Delimiters</strong> – Use """, ###, or XML tags to clearly separate prompt sections.</li>
+ <li><strong>Output formatting</strong> – Specify JSON, markdown, bullet points, or tables for structured output.</li>
+ <li><strong>Negative prompting</strong> – Explicitly state what NOT to do (e.g., "Do not include code examples").</li>
+ <li><strong>Positive examples</strong> – Show good examples rather than only bad ones.</li>
+ </ul>
+ <div class="highlight"><code>### TASK ###<br>Summarize the following text.<br>### TEXT ###<br>{user_text}<br>### OUTPUT FORMAT ###<br>Return a JSON with keys: "summary", "key_points", "sentiment"</code></div>
+ <h3>🔗 Advanced Patterns</h3>
+ <ul>
+ <li><strong>Prompt chaining</strong> – Output of prompt A becomes input of prompt B for complex pipelines.</li>
+ <li><strong>Task decomposition</strong> – Break complex tasks into smaller, sequential subtasks.</li>
+ <li><strong>Constrained generation</strong> – Restrict output to specific formats, lengths, or topics.</li>
+ <li><strong>In-context learning</strong> – Model adapts behavior from examples in the prompt, without fine-tuning.</li>
+ </ul>
+ <h3>📊 Key Parameters</h3>
+ <ul>
+ <li><strong>temperature</strong> – 0 = deterministic; 1+ = creative/random.</li>
+ <li><strong>top_p</strong> – Nucleus sampling; controls diversity.</li>
+ <li><strong>max_tokens</strong> – Cap on response length.</li>
+ </ul>
+ <h3>⚠️ Error Handling in Prompts</h3>
+ <p>Design prompts to handle ambiguous inputs gracefully: ask for clarification, provide fallback instructions, and validate output format. Include instructions like "If the user's input is unclear, ask one clarifying question."</p>
+ </div>
+</div>
+ 
+<!-- UNIT 5 -->
+<div class="unit-card" style="border-left-color:#f43f5e">
+ <div class="unit-label" style="color:#f43f5e">Unit 5</div>
+ <h2>ChatGPT Advanced Data Analysis</h2>
+ <p>AI-powered statistical analysis, visualization, EDA, automated reporting, predictive analytics, and data storytelling.</p>
+ <div class="topic-chips">
+ <span class="chip">Code Interpreter</span><span class="chip">EDA</span>
+ <span class="chip">Visualization</span><span class="chip">Statistical Analysis</span>
+ <span class="chip">Predictive Analytics</span><span class="chip">Data Storytelling</span>
+ </div>
+ <button class="expand-btn" onclick="toggle(this)">▼ Expand Full Notes</button>
+ <div class="unit-detail">
+ <h3>🖥️ ChatGPT Code Interpreter (Advanced Data Analysis)</h3>
+ <p>A built-in Python sandbox that can execute code, process uploaded files (CSV, Excel, JSON, PDF, images), create charts, and perform statistical analysis — all within a conversation.</p>
+ <h3>🔍 Exploratory Data Analysis (EDA)</h3>
+ <ul>
+ <li>Shape, dtypes, null values, descriptive statistics (mean, median, std, IQR).</li>
+ <li>Distribution plots (histograms, box plots, violin plots).</li>
+ <li>Correlation matrices and heatmaps.</li>
+ <li>Outlier and anomaly detection.</li>
+ </ul>
+ <h3>📊 Visualization Libraries Used</h3>
+ <ul>
+ <li><strong>Matplotlib</strong> – Low-level, highly customizable plots.</li>
+ <li><strong>Seaborn</strong> – Statistical visualizations with beautiful defaults.</li>
+ <li><strong>Plotly</strong> – Interactive charts (great for dashboards).</li>
+ </ul>
+ <h3>📈 Statistical Analysis Capabilities</h3>
+ <ul>
+ <li><strong>Hypothesis testing</strong> – t-tests, chi-square, ANOVA, p-values.</li>
+ <li><strong>Regression</strong> – Linear, logistic, polynomial regression for prediction.</li>
+ <li><strong>Correlation</strong> – Pearson, Spearman coefficients.</li>
+ <li><strong>Time series</strong> – Trend decomposition, seasonality, forecasting (ARIMA).</li>
+ <li><strong>Clustering</strong> – K-means, hierarchical clustering for grouping.</li>
+ </ul>
+ <h3>🤖 AI-Assisted Workflows</h3>
+ <ul>
+ <li><strong>Automated reporting</strong> – AI generates structured reports with charts and narrative insights.</li>
+ <li><strong>Natural language to SQL</strong> – Query databases using plain English.</li>
+ <li><strong>Feature engineering</strong> – AI suggests and creates new predictive variables.</li>
+ <li><strong>Data cleaning</strong> – Detecting and fixing missing values, duplicates, wrong types.</li>
+ </ul>
+ <h3>📖 Data Storytelling</h3>
+ <p>Combining data, visualizations, and narrative to communicate insights to non-technical stakeholders. Key elements: context, conflict (the problem), climax (the key insight), and resolution (recommended action).</p>
+ <h3>🔮 Predictive Analytics</h3>
+ <p>Using ML models to forecast future trends. AI assistance accelerates: model selection, hyperparameter tuning, validation, and interpretation of results in business terms.</p>
+ <h3>💼 Business Intelligence (BI)</h3>
+ <p>Natural language BI lets users ask "What were our top 5 products last quarter?" and get charts and analysis automatically — democratizing data access without SQL or coding skills.</p>
+ </div>
+</div>
+ 
+<!-- UNIT 6 -->
+<div class="unit-card" style="border-left-color:#fbbf24">
+ <div class="unit-label" style="color:#fbbf24">Unit 6</div>
+ <h2>Trustworthy Generative AI</h2>
+ <p>Ethics, bias detection, AI safety, transparency, privacy, regulation, governance, and responsible deployment.</p>
+ <div class="topic-chips">
+ <span class="chip">AI Ethics</span><span class="chip">Bias & Fairness</span>
+ <span class="chip">Explainability (XAI)</span><span class="chip">GDPR</span>
+ <span class="chip">AI Safety</span><span class="chip">Governance</span>
+ </div>
+ <button class="expand-btn" onclick="toggle(this)">▼ Expand Full Notes</button>
+ <div class="unit-detail">
+ <h3>⚖️ AI Ethics Core Principles</h3>
+ <ul>
+ <li><strong>Fairness</strong> – AI outcomes should be equitable across all demographic groups.</li>
+ <li><strong>Accountability</strong> – Clear human responsibility for AI system outcomes.</li>
+ <li><strong>Transparency</strong> – Understandable decision-making processes.</li>
+ <li><strong>Privacy</strong> – Protecting personal data used in AI systems.</li>
+ <li><strong>Safety</strong> – AI must not cause unintended harm.</li>
+ <li><strong>Human autonomy</strong> – AI should support, not replace, human decision-making.</li>
+ </ul>
+ <h3>⚠️ Bias in AI</h3>
+ <p><strong>AI bias</strong> = systematic unfair outcomes from biased training data, flawed algorithms, or prejudiced problem framing. Types include: historical bias, representation bias, measurement bias, and aggregation bias.</p>
+ <p><strong>Mitigation strategies:</strong> diverse training data, fairness constraints during training, adversarial debiasing, post-hoc bias auditing, and fairness metrics monitoring.</p>
+ <h3>🔍 Explainability (XAI)</h3>
+ <ul>
+ <li><strong>LIME</strong> – Local Interpretable Model-agnostic Explanations.</li>
+ <li><strong>SHAP</strong> – SHapley Additive exPlanations — feature importance values.</li>
+ <li><strong>Attention visualization</strong> – Shows which input tokens the model focused on.</li>
+ <li><strong>Model cards</strong> – Documentation of model uses, limitations, and ethical considerations.</li>
+ </ul>
+ <h3>🔒 Privacy Techniques</h3>
+ <ul>
+ <li><strong>Differential privacy</strong> – Mathematical guarantee that individual data can't be extracted from aggregated results.</li>
+ <li><strong>Federated learning</strong> – Training models on local devices without centralizing data.</li>
+ <li><strong>Data minimization</strong> – Collect only what's necessary.</li>
+ <li><strong>Consent</strong> – Users knowingly agree to data use.</li>
+ </ul>
+ <h3>📜 Regulation & Compliance</h3>
+ <ul>
+ <li><strong>GDPR</strong> – EU regulation protecting personal data; right to explanation for AI decisions.</li>
+ <li><strong>EU AI Act</strong> – Risk-based regulation of AI systems (unacceptable, high, limited, minimal risk).</li>
+ <li><strong>Model governance</strong> – Internal policies for AI development, deployment, and monitoring.</li>
+ </ul>
+ <h3>🛡️ AI Safety & Alignment</h3>
+ <ul>
+ <li><strong>Alignment</strong> – Ensuring AI acts in accordance with human values and intentions.</li>
+ <li><strong>Robustness</strong> – Maintaining correct behavior under adversarial or out-of-distribution inputs.</li>
+ <li><strong>Red-teaming</strong> – Systematically testing AI for vulnerabilities and harmful outputs.</li>
+ <li><strong>Human oversight</strong> – Human check on AI decisions in high-stakes domains.</li>
+ </ul>
+ <h3>🌍 Social Impact & Accountability</h3>
+ <ul>
+ <li><strong>Social impact assessment</strong> – Evaluating effects on communities and equity.</li>
+ <li><strong>Dataset shift</strong> – When real-world data diverges from training data, degrading performance.</li>
+ <li><strong>Trustworthy AI evaluation</strong> – Frameworks assessing reliability, fairness, safety, and privacy holistically.</li>
+ </ul>
+ </div>
+</div>
+</div>
+ 
+<!-- ============ MCQ SECTION ============ -->
+<div id="section-mcq" class="hide">
+ <div class="section-title">150 MCQ Questions with Answers</div>
+ <div class="section-sub">Click any question to reveal options and the correct answer (✓ marked in green)</div>
+ <div class="score-bar">
+ <div class="score-stat"><div class="val">150</div><div class="lbl">Total Questions</div></div>
+ <div class="score-stat"><div class="val">6</div><div class="lbl">Units</div></div>
+ <div class="score-stat"><div class="val">25</div><div class="lbl">Per Unit</div></div>
+ <button class="show-all-btn" onclick="toggleAll()">Show All Answers</button>
+ </div>
+ <div id="mcq-container"></div>
+</div>
+</div>
+ 
+<script>
+const mcqData = [
+ // UNIT 1
+ { unit: 1, q: "What does GAME stand for in AI agent frameworks?", opts: ["Goals, Algorithms, Memory, Execution","Goals, Actions, Memory, Environment","Goals, Agents, Models, Evaluation","Generate, Assess, Modify, Execute"], ans: 1 },
+ { unit: 1, q: "Which Python feature allows modification of class behavior at runtime?", opts: ["Static typing","Metaprogramming","Garbage collection","Type hints"], ans: 1 },
+ { unit: 1, q: "In agentic AI, what is the primary role of the 'Environment'?", opts: ["Storing agent memory","Defining agent goals","The external world the agent perceives and acts upon","Processing natural language"], ans: 2 },
+ { unit: 1, q: "OpenAI API authentication is primarily done using:", opts: ["Username and password","API keys","OAuth tokens only","Session cookies"], ans: 1 },
+ { unit: 1, q: "What is a 'tool-using AI assistant'?", opts: ["An AI that only writes code","An AI that can call external functions/APIs to complete tasks","An AI trained on tool documentation","An AI that uses physical tools"], ans: 1 },
+ { unit: 1, q: "Python's dynamic typing means:", opts: ["Variables must be declared with types","Types are checked at compile time","Variable types are determined at runtime","Python doesn't support types"], ans: 2 },
+ { unit: 1, q: "Which of the following is NOT a component of the GAME framework?", opts: ["Goals","Actions","Guidelines","Memory"], ans: 2 },
+ { unit: 1, q: "What is 'rapid prototyping' in AI agent development?", opts: ["Building production-ready systems quickly","Quickly building functional proof-of-concept agents for testing ideas","Using pre-built templates only","Automated code generation"], ans: 1 },
+ { unit: 1, q: "The OpenAI API endpoint for chat completions is:", opts: ["/v1/completions","/v1/chat/completions","/v1/messages","/v1/generate"], ans: 1 },
+ { unit: 1, q: "What is an AI agent's 'Goal' in the GAME framework?", opts: ["The training objective","The desired outcome or task the agent is trying to achieve","The evaluation metric","The reward function"], ans: 1 },
+ { unit: 1, q: "Which Python library is commonly used for OpenAI API integration?", opts: ["tensorflow","openai","transformers","sklearn"], ans: 1 },
+ { unit: 1, q: "'Metaprogramming' in Python refers to:", opts: ["Writing programs about programming","Code that manipulates code or classes at runtime","Using meta tags in HTML","Metadata management"], ans: 1 },
+ { unit: 1, q: "What is an AI agent's 'Action' in the GAME framework?", opts: ["The agent's memory storage","Operations the agent can perform to affect its environment","The training procedure","The evaluation step"], ans: 1 },
+ { unit: 1, q: "Which concept describes an AI agent that can coordinate other AI agents?", opts: ["Recursive AI","Multi-agent orchestration","Reinforcement learning","Transfer learning"], ans: 1 },
+ { unit: 1, q: "What is 'agentic AI'?", opts: ["AI that only answers questions","AI that can autonomously plan and execute multi-step tasks","AI with a physical body","AI trained with agents"], ans: 1 },
+ { unit: 1, q: "Python developer productivity agents are designed to:", opts: ["Replace human developers","Automate repetitive coding tasks and boost developer efficiency","Debug code automatically","Write documentation only"], ans: 1 },
+ { unit: 1, q: "What does the 'Memory' component in GAME do?", opts: ["Stores training data","Retains information across agent interactions for context","Manages GPU memory","Caches API responses"], ans: 1 },
+ { unit: 1, q: "Real-world AI agent connections typically involve:", opts: ["Only local file operations","APIs, databases, web services, and external tools","Only text processing","Internal computations only"], ans: 1 },
+ { unit: 1, q: "OpenAI's GPT models are primarily based on which architecture?", opts: ["Recurrent Neural Networks","Transformer architecture","Convolutional Neural Networks","Decision Trees"], ans: 1 },
+ { unit: 1, q: "What is a 'system prompt' in OpenAI API?", opts: ["The user's question","Instructions that define the AI's behavior and persona","The model's response","The API key"], ans: 1 },
+ { unit: 1, q: "Which Python feature enables writing decorators for agent functions?", opts: ["Static methods","First-class functions and closures","Abstract classes","Type hints"], ans: 1 },
+ { unit: 1, q: "What does 'temperature' control in OpenAI API calls?", opts: ["Server temperature monitoring","Randomness/creativity of responses","Processing speed","Memory allocation"], ans: 1 },
+ { unit: 1, q: "Core principles of agent design include:", opts: ["Only using supervised learning","Autonomy, reactivity, proactivity, and social ability","Static behavior only","Single-task focus"], ans: 1 },
+ { unit: 1, q: "What is the 'max_tokens' parameter in OpenAI API?", opts: ["Maximum API calls per minute","Maximum length of the generated response","Maximum context window","Maximum batch size"], ans: 1 },
+ { unit: 1, q: "Python's suitability for AI agent frameworks is mainly due to:", opts: ["Its compiled nature","Its rich ecosystem, dynamic typing, and readability","Its strict type system","Its low-level memory management"], ans: 1 },
+ // UNIT 2
+ { unit: 2, q: "What is 'self-prompting' in AI agents?", opts: ["An agent that prompts itself to continue reasoning or task execution","Manual prompt writing by developers","Prompting without a system message","User-driven prompting"], ans: 0 },
+ { unit: 2, q: "An 'expert persona system' allows an AI to:", opts: ["Pretend to be human","Adopt specialized domain knowledge and communication styles","Refuse all questions","Access the internet"], ans: 1 },
+ { unit: 2, q: "'Document-as-implementation' means:", opts: ["Writing code in Word documents","Using structured documents as executable specifications for agents","Storing code in PDFs","Documentation-driven testing"], ans: 1 },
+ { unit: 2, q: "Multi-agent collaboration involves:", opts: ["Multiple users chatting with one AI","Multiple AI agents working together, sharing tasks and information","Multiple AI models competing","Parallel training of models"], ans: 1 },
+ { unit: 2, q: "What is an 'orchestrator' in a multi-agent system?", opts: ["A database manager","An agent that coordinates and directs other agents","A load balancer","A monitoring tool"], ans: 1 },
+ { unit: 2, q: "Memory sharing in multi-agent systems enables:", opts: ["Faster GPU computation","Agents to access and build on each other's stored information","Reduced API costs","Better model training"], ans: 1 },
+ { unit: 2, q: "'Progress tracking' in AI agents refers to:", opts: ["Monitoring CPU usage","Agents maintaining awareness of task completion status","Tracking user satisfaction","Model performance metrics"], ans: 1 },
+ { unit: 2, q: "What is a 'trust level' in Python agent safety systems?", opts: ["User authentication level","A defined permission scope determining what an agent is allowed to do","API rate limit","Model confidence score"], ans: 1 },
+ { unit: 2, q: "Transaction management in AI agents ensures:", opts: ["Financial transactions","Atomicity and consistency of agent operations","Database indexing","Network security"], ans: 1 },
+ { unit: 2, q: "Advanced 'thinking modes' in AI agents refer to:", opts: ["Different hardware configurations","Explicit reasoning steps like chain-of-thought before answering","User interface modes","Training configurations"], ans: 1 },
+ { unit: 2, q: "Which pattern allows agents to decompose complex tasks into planned steps?", opts: ["Single-shot prompting","Plan-and-execute pattern","Zero-shot learning","Fine-tuning"], ans: 1 },
+ { unit: 2, q: "'Agent sandboxing' is used for:", opts: ["Testing UI components","Isolating agent execution to prevent unsafe actions","Storing agent memory","Encrypting agent communications"], ans: 1 },
+ { unit: 2, q: "In multi-agent orchestration, a 'worker agent' typically:", opts: ["Coordinates other agents","Executes specific subtasks assigned by the orchestrator","Manages memory","Handles user input"], ans: 1 },
+ { unit: 2, q: "What is 'chain-of-thought' prompting?", opts: ["Linking multiple API calls","Encouraging the model to reason step-by-step before answering","A sequence of system prompts","Memory chain management"], ans: 1 },
+ { unit: 2, q: "Python's `__call__` method enables:", opts: ["Calling the Python interpreter","Making class instances callable like functions","Calling APIs automatically","Garbage collection"], ans: 1 },
+ { unit: 2, q: "Agent 'safety constraints' are designed to:", opts: ["Slow down agent performance","Prevent agents from taking harmful or unintended actions","Encrypt agent memory","Monitor API usage"], ans: 1 },
+ { unit: 2, q: "What is a 'ReAct' agent pattern?", opts: ["A React.js-based agent","A pattern combining Reasoning and Acting in an interleaved fashion","A reactive programming model","An agent that reacts to user input only"], ans: 1 },
+ { unit: 2, q: "Shared memory in multi-agent systems can be implemented using:", opts: ["Only local variables","Databases, vector stores, or shared state objects","Only file systems","GPU memory"], ans: 1 },
+ { unit: 2, q: "'Capability restriction' in agent safety means:", opts: ["Limiting the AI's intelligence","Restricting the set of tools/actions an agent can use","Rate limiting API calls","Disabling internet access"], ans: 1 },
+ { unit: 2, q: "What does 'agent coordination' involve?", opts: ["Syncing system clocks","Managing communication and task distribution among multiple agents","Coordinating user sessions","Database synchronization"], ans: 1 },
+ { unit: 2, q: "'Semantic memory' in AI agents stores:", opts: ["Raw data bytes","Factual knowledge and concepts that persist across sessions","Recent conversation turns only","System configuration"], ans: 1 },
+ { unit: 2, q: "What is 'episodic memory' in AI agents?", opts: ["Episode-based TV data","Memory of specific past interactions and experiences","Long-term factual storage","Working memory only"], ans: 1 },
+ { unit: 2, q: "A 'planning agent' is one that:", opts: ["Schedules calendar events","Creates and executes a sequence of steps to achieve a goal","Plans training schedules","Only responds to queries"], ans: 1 },
+ { unit: 2, q: "What is 'human-in-the-loop' in agentic systems?", opts: ["Fully automated systems","A design where human approval is required for certain agent actions","Human-AI competition","Manual data entry"], ans: 1 },
+ { unit: 2, q: "Agent 'rollback' capability refers to:", opts: ["Rolling back software updates","Undoing agent actions when errors occur","Reverting to older models","Resetting conversation history"], ans: 1 },
+ // UNIT 3
+ { unit: 3, q: "What is a 'Custom GPT'?", opts: ["A fine-tuned version of GPT","A GPT configured with custom instructions, knowledge, and tools via OpenAI's interface","A privately trained language model","A GPT with a custom tokenizer"], ans: 1 },
+ { unit: 3, q: "GPT Builder allows you to configure:", opts: ["Model architecture","Instructions, knowledge files, capabilities, and actions","Training data","Hardware infrastructure"], ans: 1 },
+ { unit: 3, q: "'Knowledge files' in Custom GPTs are used to:", opts: ["Store user data","Provide domain-specific documents for the GPT to reference","Train the model","Cache responses"], ans: 1 },
+ { unit: 3, q: "What is 'Retrieval Augmented Generation' (RAG)?", opts: ["A training technique","Augmenting AI responses with retrieved documents from a knowledge base","A data augmentation method","GPU optimization technique"], ans: 1 },
+ { unit: 3, q: "GPT 'Actions' allow the GPT to:", opts: ["Perform physical actions","Call external APIs and services","Train itself","Modify its instructions"], ans: 1 },
+ { unit: 3, q: "What is the purpose of customizing a GPT's 'tone'?", opts: ["Changing the model's voice output","Ensuring consistent communication style appropriate for the use case","Adjusting response length","Modifying temperature parameter"], ans: 1 },
+ { unit: 3, q: "Domain-specific AI assistants are valuable because:", opts: ["They are cheaper than general models","They provide specialized, context-aware responses for specific industries","They are faster to train","They require less data"], ans: 1 },
+ { unit: 3, q: "For legal document analysis GPTs, important considerations include:", opts: ["Only speed of response","Accuracy, citation of clauses, confidentiality, and disclaimer inclusion","Only cost efficiency","Creative writing ability"], ans: 1 },
+ { unit: 3, q: "A travel management GPT would typically need:", opts: ["Only flight information","Integration with booking APIs, expense tracking, and policy compliance","Weather data only","Only hotel APIs"], ans: 1 },
+ { unit: 3, q: "'Testing scenarios' for GPTs should include:", opts: ["Only normal use cases","Edge cases, adversarial inputs, and domain-specific knowledge tests","Only technical questions","Speed tests only"], ans: 1 },
+ { unit: 3, q: "What is the 'Instructions' field in Custom GPT configuration?", opts: ["User manual","System-level directives that define the GPT's behavior and persona","API documentation","Training guidelines"], ans: 1 },
+ { unit: 3, q: "Supply chain logistics GPTs can help with:", opts: ["Only inventory counts","Demand forecasting, route optimization, and supplier communication","Only order processing","Financial reporting only"], ans: 1 },
+ { unit: 3, q: "'Human-AI interaction patterns' in GPT design include:", opts: ["Only question-answer format","Clarification dialogues, follow-up prompting, and progressive disclosure","Only one-way communication","Static responses"], ans: 1 },
+ { unit: 3, q: "What does 'GPT persona customization' involve?", opts: ["Changing the model's weights","Defining name, personality, communication style, and domain expertise","Modifying training data","Adjusting API parameters"], ans: 1 },
+ { unit: 3, q: "Which capability can be enabled/disabled in Custom GPTs?", opts: ["Model architecture","Web browsing, DALL-E image generation, and code interpreter","Training procedures","Tokenization method"], ans: 1 },
+ { unit: 3, q: "Business expense management GPTs typically require:", opts: ["Only receipt scanning","Policy rules, approval workflows, categorization, and reporting integration","Only currency conversion","Only budget tracking"], ans: 1 },
+ { unit: 3, q: "'Conversation starters' in Custom GPTs are:", opts: ["System prompts","Pre-defined example prompts shown to users to guide interaction","Training examples","API endpoints"], ans: 1 },
+ { unit: 3, q: "GPT Actions use which format for API definitions?", opts: ["WSDL","OpenAPI/Swagger schema","GraphQL schema","RAML"], ans: 1 },
+ { unit: 3, q: "For a QA GPT, RAG primarily improves:", opts: ["Model training speed","Accuracy by grounding answers in specific uploaded documents","Response creativity","Token efficiency"], ans: 1 },
+ { unit: 3, q: "Industry-specific GPT use cases include:", opts: ["Only customer service","Healthcare assistance, legal research, financial advisory, and education","Only creative writing","Only coding assistance"], ans: 1 },
+ { unit: 3, q: "What is the risk of 'hallucination' in domain-specific GPTs?", opts: ["The GPT refusing to answer","The GPT generating confident but factually incorrect domain-specific information","Slow response times","Memory errors"], ans: 1 },
+ { unit: 3, q: "Custom GPT 'privacy settings' allow creators to:", opts: ["Encrypt all responses","Control whether the GPT is public, private, or restricted to specific users","Block all user data","Disable logging"], ans: 1 },
+ { unit: 3, q: "What is 'prompt injection' risk in Custom GPTs?", opts: ["Injecting code into prompts","Users crafting inputs that override or bypass the GPT's system instructions","SQL injection via prompts","API injection attacks"], ans: 1 },
+ { unit: 3, q: "Effective GPT testing involves:", opts: ["Only automated unit tests","Red-teaming, adversarial testing, and diverse user simulation","Only developer testing","Only performance testing"], ans: 1 },
+ { unit: 3, q: "GPT 'memory' feature allows:", opts: ["Storing model weights","Retaining user preferences and context across different conversations","Caching all responses","Storing API keys"], ans: 1 },
+ // UNIT 4
+ { unit: 4, q: "What is 'prompt engineering'?", opts: ["Building physical prompts","The craft of designing inputs to elicit optimal AI model responses","Engineering software prompts","Prompt compilation"], ans: 1 },
+ { unit: 4, q: "'Zero-shot prompting' means:", opts: ["Prompting with zero tokens","Asking the model to perform a task without providing examples","Using no system prompt","Generating zero responses"], ans: 1 },
+ { unit: 4, q: "'Few-shot prompting' involves:", opts: ["Using very short prompts","Providing a small number of examples in the prompt to guide the model","Making few API calls","Using few tokens"], ans: 1 },
+ { unit: 4, q: "What is 'chain-of-thought' (CoT) prompting?", opts: ["Chaining multiple API calls","Prompting the model to show step-by-step reasoning","Linking conversations","Sequential token generation"], ans: 1 },
+ { unit: 4, q: "'Role prompting' involves:", opts: ["Assigning database roles","Instructing the AI to adopt a specific persona or expert role","Role-based access control","User role management"], ans: 1 },
+ { unit: 4, q: "Context window in LLMs refers to:", opts: ["Application window size","The maximum amount of text the model can process at once","Browser viewport","Memory allocation window"], ans: 1 },
+ { unit: 4, q: "What is 'prompt injection'?", opts: ["Inserting code into prompts","Malicious input designed to override or hijack AI instructions","Injecting API calls","Database injection"], ans: 1 },
+ { unit: 4, q: "'Tree of Thought' (ToT) prompting:", opts: ["Organizes prompts in a tree structure","Enables exploration of multiple reasoning paths simultaneously","Uses decision trees","Manages conversation trees"], ans: 1 },
+ { unit: 4, q: "What does 'temperature=0' in LLM generation produce?", opts: ["Fastest responses","Deterministic, most likely outputs","Most creative outputs","Shortest responses"], ans: 1 },
+ { unit: 4, q: "'Instruction following' in LLMs measures:", opts: ["Code execution accuracy","How well the model adheres to explicit directives in the prompt","Response speed","Memory usage"], ans: 1 },
+ { unit: 4, q: "What is a 'prompt template'?", opts: ["A visual design for prompts","A reusable prompt structure with placeholders for variable inputs","A prompt compression method","A fixed system prompt"], ans: 1 },
+ { unit: 4, q: "'Negative prompting' is used to:", opts: ["Create pessimistic responses","Explicitly instruct the model on what NOT to include or do","Reduce token usage","Negate previous instructions"], ans: 1 },
+ { unit: 4, q: "Multi-turn dialogue design involves:", opts: ["Multiple users in one chat","Maintaining coherent context and conversation flow across many exchanges","Parallel conversations","Multi-language support"], ans: 1 },
+ { unit: 4, q: "What is 'context stuffing'?", opts: ["Filling context with irrelevant data","Including as much relevant information as possible in the context window","Compressing context data","Caching context"], ans: 1 },
+ { unit: 4, q: "'Output formatting' in prompts helps by:", opts: ["Changing font styles","Specifying structure (JSON, markdown, lists) for more usable responses","Reducing output size","Improving response speed"], ans: 1 },
+ { unit: 4, q: "What is 'prompt chaining'?", opts: ["Linking prompts with code","Using the output of one prompt as the input of the next","Saving prompts in a chain","Blockchain-based prompts"], ans: 1 },
+ { unit: 4, q: "'Constrained generation' in prompt engineering means:", opts: ["Limiting API usage","Restricting the model's output to specific formats, lengths, or topics","Constraining token budget","Hardware constraints"], ans: 1 },
+ { unit: 4, q: "Intelligence amplification (IA) with LLMs focuses on:", opts: ["Replacing human intelligence","Enhancing human decision-making and cognitive abilities with AI","Training more intelligent models","Measuring AI IQ"], ans: 1 },
+ { unit: 4, q: "What is 'in-context learning'?", opts: ["Learning during training","The model adapting its behavior based on examples provided in the prompt","Contextual memory storage","Online learning"], ans: 1 },
+ { unit: 4, q: "Error handling in prompt engineering includes:", opts: ["Try-catch blocks","Designing prompts that handle ambiguous inputs and guide corrections","Exception handling code","API error codes"], ans: 1 },
+ { unit: 4, q: "'Retrieval-Augmented Prompting' combines:", opts: ["Multiple models","Retrieved relevant documents with the prompt for grounded responses","Retrieval algorithms","Audio and text prompts"], ans: 1 },
+ { unit: 4, q: "What is 'self-consistency' prompting?", opts: ["The model being consistent with itself","Generating multiple reasoning paths and selecting the most common answer","Consistent formatting","Error-free responses"], ans: 1 },
+ { unit: 4, q: "Prompt engineering for 'creative tasks' often uses:", opts: ["temperature=0","Higher temperature with style/genre/mood guidance","Minimal instructions","Only system prompts"], ans: 1 },
+ { unit: 4, q: "What is 'delimiter' usage in prompt engineering?", opts: ["Punctuation rules","Using special characters to separate sections of the prompt for clarity","Token separators","Sentence boundaries"], ans: 1 },
+ { unit: 4, q: "'Task decomposition' in prompts means:", opts: ["Breaking down hardware tasks","Breaking complex tasks into smaller, manageable subtasks","Removing task constraints","Parallel task execution"], ans: 1 },
+ // UNIT 5
+ { unit: 5, q: "ChatGPT's Code Interpreter (Advanced Data Analysis) can:", opts: ["Only write code","Execute Python code, analyze data, create visualizations, and process files","Only visualize data","Only perform statistical tests"], ans: 1 },
+ { unit: 5, q: "Which Python library is most commonly used for statistical data visualization?", opts: ["NumPy","Matplotlib and Seaborn","Requests","Flask"], ans: 1 },
+ { unit: 5, q: "What is 'automated reporting' in AI data analysis?", opts: ["Generating error reports","AI generating structured reports with insights from data automatically","Automated bug reporting","Performance reporting"], ans: 1 },
+ { unit: 5, q: "For statistical analysis, ChatGPT can assist with:", opts: ["Only mean and median","Regression, hypothesis testing, correlation analysis, and distribution fitting","Only data cleaning","Only visualization"], ans: 1 },
+ { unit: 5, q: "'Data storytelling' involves:", opts: ["Writing fiction about data","Presenting data insights in a narrative, contextual, and visually engaging way","Storing data in stories","Anonymizing data"], ans: 1 },
+ { unit: 5, q: "Predictive analytics with AI assistance uses:", opts: ["Only historical data lookup","Machine learning models to forecast future trends from historical data","Only rule-based systems","Only statistical means"], ans: 1 },
+ { unit: 5, q: "What file formats can ChatGPT's Code Interpreter process?", opts: ["Only CSV","CSV, Excel, JSON, PDF, images, and more","Only text files","Only Excel"], ans: 1 },
+ { unit: 5, q: "'Business intelligence' (BI) with generative AI enables:", opts: ["Only dashboard creation","Natural language querying of data, automated insights, and interactive reporting","Only data storage","Only ETL processes"], ans: 1 },
+ { unit: 5, q: "What is a 'data pipeline' in AI-assisted analysis?", opts: ["Water pipe for servers","An automated sequence of data processing steps from ingestion to output","Data transfer protocol","A visualization tool"], ans: 1 },
+ { unit: 5, q: "For 'anomaly detection,' AI systems look for:", opts: ["Normal patterns only","Data points that deviate significantly from expected patterns","Missing data","Duplicate records"], ans: 1 },
+ { unit: 5, q: "'Dashboard creation' with AI typically involves:", opts: ["Only static charts","Interactive visualizations combining multiple KPIs and data views","Only text reports","Only tables"], ans: 1 },
+ { unit: 5, q: "What is 'EDA' (Exploratory Data Analysis)?", opts: ["External Data Access","Initial investigation of data to discover patterns, spot anomalies, and test hypotheses","Error Detection Algorithm","Encrypted Data Analysis"], ans: 1 },
+ { unit: 5, q: "Which statistical concept measures the relationship between two variables?", opts: ["Mean","Correlation coefficient","Standard deviation","Median"], ans: 1 },
+ { unit: 5, q: "'Natural language to SQL' AI capabilities allow:", opts: ["Converting SQL to English","Users to query databases using plain English without writing SQL","Automated SQL optimization","SQL error correction"], ans: 1 },
+ { unit: 5, q: "'Sentiment analysis' in data analysis involves:", opts: ["Analyzing color sentiment","Classifying text as positive, negative, or neutral","Market sentiment only","Technical sentiment"], ans: 1 },
+ { unit: 5, q: "What does 'data cleaning' with AI involve?", opts: ["Physically cleaning data centers","Identifying and correcting errors, inconsistencies, and missing values in datasets","Deleting all data","Encrypting data"], ans: 1 },
+ { unit: 5, q: "'Time series analysis' is used for:", opts: ["Measuring execution time","Analyzing data points collected over time to identify trends and patterns","Algorithm timing","Server response time"], ans: 1 },
+ { unit: 5, q: "AI-assisted 'feature engineering' in data science means:", opts: ["Engineering software features","Creating new predictive variables from existing data to improve model performance","UI feature development","Hardware feature design"], ans: 1 },
+ { unit: 5, q: "What is 'data visualization' best used for?", opts: ["Storing data graphically","Communicating complex data patterns and insights visually","Data compression","Data backup"], ans: 1 },
+ { unit: 5, q: "'Regression analysis' with AI assistance helps in:", opts: ["Analyzing regression bugs","Modeling the relationship between variables and making predictions","Software regression testing","Code regression"], ans: 1 },
+ { unit: 5, q: "What is 'clustering' in data analysis?", opts: ["Server clustering","Grouping similar data points together without predefined labels","Data aggregation","Load balancing"], ans: 1 },
+ { unit: 5, q: "For 'automated insight generation,' AI analyzes data to:", opts: ["Only create charts","Identify key patterns, outliers, and actionable findings automatically","Only validate data","Only sort data"], ans: 1 },
+ { unit: 5, q: "'Hypothesis testing' in statistics involves:", opts: ["Testing software hypotheses","Using statistical methods to validate or reject assumptions about data","A/B testing UI","Model testing"], ans: 1 },
+ { unit: 5, q: "What is 'pivot table' analysis used for?", opts: ["Rotating data storage","Summarizing and reorganizing data to highlight key patterns","Pivoting business strategy","Database pivoting"], ans: 1 },
+ { unit: 5, q: "'Data interpretation' by AI includes:", opts: ["Translating data to different languages","Explaining what data patterns mean in business or research context","Data encoding","Data compression"], ans: 1 },
+ // UNIT 6
+ { unit: 6, q: "What is 'AI bias'?", opts: ["AI preferring certain hardware","Systematic unfair outcomes produced by AI due to biased training data or algorithms","AI model overfitting","One-sided training"], ans: 1 },
+ { unit: 6, q: "'Algorithmic transparency' means:", opts: ["Making code open source","The ability to understand and explain how an AI system reaches its decisions","Transparent data storage","Open API access"], ans: 1 },
+ { unit: 6, q: "'AI alignment' refers to:", opts: ["Aligning server infrastructure","Ensuring AI systems behave in accordance with human values and intentions","Model parameter alignment","Data alignment"], ans: 1 },
+ { unit: 6, q: "What is 'differential privacy'?", opts: ["Different privacy policies for users","A mathematical framework for sharing data insights while protecting individual privacy","Privacy settings differentiation","Variable encryption"], ans: 1 },
+ { unit: 6, q: "'Explainable AI' (XAI) aims to:", opts: ["Explain AI to children","Make AI decision-making processes interpretable to humans","Document AI systems","Market AI products"], ans: 1 },
+ { unit: 6, q: "GDPR (General Data Protection Regulation) primarily concerns:", opts: ["AI model quality","Protection of personal data and privacy of EU citizens","Software licensing","Cybersecurity standards"], ans: 1 },
+ { unit: 6, q: "What is 'model governance'?", opts: ["Government regulation of AI","Policies and processes for managing AI model development, deployment, and monitoring","Open source governance","Data governance only"], ans: 1 },
+ { unit: 6, q: "'Bias mitigation' strategies include:", opts: ["Only retraining models","Diverse training data, fairness constraints, adversarial debiasing, and auditing","Only removing sensitive features","Only using synthetic data"], ans: 1 },
+ { unit: 6, q: "'AI safety' research focuses on:", opts: ["Physical safety of AI hardware","Ensuring AI systems don't cause unintended harm as they become more capable","Cybersecurity for AI","Safe data storage"], ans: 1 },
+ { unit: 6, q: "What is 'responsible AI deployment'?", opts: ["Deploying AI quickly","Implementing AI with consideration for fairness, accountability, and societal impact","Responsible cost management","Only compliant deployment"], ans: 1 },
+ { unit: 6, q: "'Fairness metrics' in AI evaluation measure:", opts: ["Code quality","Whether AI outcomes are equitable across different demographic groups","Model performance speed","Training data size"], ans: 1 },
+ { unit: 6, q: "'Consent' in AI data practices means:", opts: ["User interface consent buttons","Users knowingly agreeing to how their data is collected and used by AI systems","Legal contract signing","Cookie consent only"], ans: 1 },
+ { unit: 6, q: "What is 'adversarial robustness' in trustworthy AI?", opts: ["Competing against adversaries","AI's ability to maintain correct behavior when faced with malicious inputs","Robust hardware design","Network security"], ans: 1 },
+ { unit: 6, q: "'Social impact assessment' for AI involves:", opts: ["Social media analysis","Evaluating how AI deployment affects communities, equity, and societal structures","Social network design","Market impact analysis"], ans: 1 },
+ { unit: 6, q: "What is a 'model card'?", opts: ["AI credit card","Documentation describing a model's intended uses, limitations, and ethical considerations","Business card for AI","Performance card"], ans: 1 },
+ { unit: 6, q: "'Data minimization' principle in AI means:", opts: ["Using small datasets","Collecting only the data necessary for the intended AI purpose","Compressing data","Minimizing storage costs"], ans: 1 },
+ { unit: 6, q: "'Accountability' in AI governance requires:", opts: ["Only legal compliance","Clear responsibility for AI outcomes resting with identifiable humans or organizations","Financial accountability","Technical documentation"], ans: 1 },
+ { unit: 6, q: "What is 'dataset shift' and why is it a concern?", opts: ["Moving datasets between servers","When real-world data distribution changes from training data, degrading model performance","Dataset version control","Database migration"], ans: 1 },
+ { unit: 6, q: "'AI ethics' principles typically include:", opts: ["Only performance metrics","Fairness, accountability, transparency, privacy, safety, and human autonomy","Only legal compliance","Only technical standards"], ans: 1 },
+ { unit: 6, q: "'Red-teaming' in trustworthy AI involves:", opts: ["Using red-colored interfaces","Systematically testing AI systems for vulnerabilities, biases, and harmful outputs","Team competition","Security network testing"], ans: 1 },
+ { unit: 6, q: "What is 'regulatory compliance' for AI systems?", opts: ["Following coding standards","Adhering to laws, regulations, and industry standards governing AI use","Internal policy compliance","Software licensing"], ans: 1 },
+ { unit: 6, q: "'Human oversight' in AI deployment is important because:", opts: ["Humans are always faster","It provides a check on AI decisions, especially in high-stakes domains","It reduces AI costs","It improves AI speed"], ans: 1 },
+ { unit: 6, q: "What is 'privacy-preserving machine learning'?", opts: ["Keeping ML code private","Techniques like federated learning that train models without centralizing sensitive data","Encrypting ML models","Private cloud ML"], ans: 1 },
+ { unit: 6, q: "'Trustworthy AI evaluation frameworks' assess:", opts: ["Only model accuracy","Reliability, fairness, safety, transparency, privacy, and accountability of AI systems","Only speed and efficiency","Only cost-effectiveness"], ans: 1 },
+ { unit: 6, q: "What is 'AI governance'?", opts: ["Government agencies for AI","The system of rules, processes, and oversight mechanisms for responsible AI development and use","AI project management","Technical standards only"], ans: 1 },
+];
+ 
+const unitColors = ['#4f8ef7','#7c5cfc','#00d4a1','#f97316','#f43f5e','#fbbf24'];
+const unitNames = ['Unit 1: AI Agents & Python','Unit 2: Agent Architecture','Unit 3: OpenAI GPTs','Unit 4: Prompt Engineering','Unit 5: Data Analysis','Unit 6: Trustworthy AI'];
+ 
+function buildMCQ() {
+ const container = document.getElementById('mcq-container');
+ for (let u = 1; u <= 6; u++) {
+ const group = document.createElement('div');
+ group.className = 'unit-group';
+ const title = document.createElement('div');
+ title.className = 'unit-group-title';
+ title.style.background = unitColors[u-1] + '22';
+ title.style.color = unitColors[u-1];
+ title.style.border = `1px solid ${unitColors[u-1]}44`;
+ title.textContent = unitNames[u-1];
+ group.appendChild(title);
+ const qs = mcqData.filter(q => q.unit === u);
+ qs.forEach((q, i) => {
+ const globalNum = mcqData.indexOf(q) + 1;
+ const card = document.createElement('div');
+ card.className = 'mcq';
+ const qRow = document.createElement('div');
+ qRow.className = 'mcq-q';
+ qRow.innerHTML = `<span class="mcq-num">${String(globalNum).padStart(3,'0')}</span><span class="mcq-text">${q.q}</span><span class="mcq-toggle">▶ Show</span>`;
+ const opts = document.createElement('div');
+ opts.className = 'mcq-options';
+ const letters = ['A','B','C','D'];
+ q.opts.forEach((opt, j) => {
+ const row = document.createElement('div');
+ row.className = 'mcq-option' + (j === q.ans ? ' correct' : '');
+ row.innerHTML = `<span class="opt-letter">${letters[j]}</span><span>${opt}</span>${j === q.ans ? '<span class="correct-badge">✓ CORRECT</span>' : ''}`;
+ opts.appendChild(row);
+ });
+ qRow.addEventListener('click', () => {
+ const isOpen = opts.classList.toggle('open');
+ qRow.querySelector('.mcq-toggle').textContent = isOpen ? '▼ Hide' : '▶ Show';
+ });
+ card.appendChild(qRow);
+ card.appendChild(opts);
+ group.appendChild(card);
+ });
+ container.appendChild(group);
+ }
+}
+ 
+let allOpen = false;
+function toggleAll() {
+ allOpen = !allOpen;
+ document.querySelectorAll('.mcq-options').forEach(el => { el.classList.toggle('open', allOpen); });
+ document.querySelectorAll('.mcq-toggle').forEach(el => { el.textContent = allOpen ? '▼ Hide' : '▶ Show'; });
+ document.querySelector('.show-all-btn').textContent = allOpen ? 'Hide All Answers' : 'Show All Answers';
+}
+ 
+function toggle(btn) {
+ const detail = btn.nextElementSibling;
+ const isOpen = detail.classList.toggle('open');
+ btn.textContent = isOpen ? '▲ Collapse Notes' : '▼ Expand Full Notes';
+}
+ 
+function showSection(name) {
+ ['overview','mcq'].forEach(s => {
+ document.getElementById('section-'+s).classList.toggle('hide', s !== name);
+ });
+ document.querySelectorAll('.nav-btn').forEach((b,i) => {
+ b.classList.toggle('active', ['overview','mcq'][i] === name);
+ });
+}
+ 
+buildMCQ();
+</script>
+</body>
+</html>
